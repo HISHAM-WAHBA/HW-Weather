@@ -88,5 +88,12 @@
   }
 
   // 3) Notifications moved inside Settings; the bottom nav keeps its two
-  // columns (Home + Settings) on both the app and the website.
+  // columns (Home + Settings) on both the app and the website. Very old
+  // bundled pages still had a bell button here, so drop it if it appears.
+  var legacyNavItem = document.querySelector('.bottom-nav [data-nav="alerts"], .bottom-nav #notifyBtn');
+  if (legacyNavItem && legacyNavItem.parentNode) {
+    legacyNavItem.parentNode.removeChild(legacyNavItem);
+    var bottomNav = document.querySelector(".bottom-nav");
+    if (bottomNav) bottomNav.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
+  }
 })();

@@ -1199,11 +1199,108 @@ function showOfflineBanner(at) {
     });
     lastUpdatedText.textContent = t("lastUpdated", { time });
   }
+  // Keep checking in the background so the app recovers by itself when the
+  // connection comes back, even if the WebView never fires an "online" event.
+  startReconnectWatch();
 }
 
 function hideOfflineBanner() {
   if (offlineBanner) offlineBanner.hidden = true;
+  stopReconnectWatch();
 }
+
+// ================ Reconnect handling ================
+// The app opens its bundled offline copy when there is no connection. That
+// copy can be older than the live site, so when the connection returns we jump
+// to the live page (fresh UI + fresh data). On the live page we simply refresh.
+const REMOTE_APP_URL = "https://weather-app-sooty-phi-31.vercel.app/";
+const RECONNECT_PROBE_URL =
+  "https://api.open-meteo.com/v1/forecast?latitude=0&longitude=0&current=temperature_2m";
+const RECONNECT_PROBE_INTERVAL = 8000;
+const RECONNECT_MAX_PROBES = 60;
+let reconnectTimer = null;
+let reconnectProbes = 0;
+let reconnectProbeBusy = false;
+
+function isBundledOfflinePage() {
+  return location.protocol === "file:" && !!window.WeatherBridge;
+}
+
+function stopReconnectWatch() {
+  if (reconnectTimer !== null) {
+    clearInterval(reconnectTimer);
+    reconnectTimer = null;
+  }
+  reconnectProbes = 0;
+  reconnectProbeBusy = false;
+}
+
+function refreshAfterReconnect() {
+  stopReconnectWatch();
+  hideOfflineBanner();
+  // Bundled offline page: replace it with the live site so the UI is current.
+  if (isBundledOfflinePage()) {
+    try {
+      location.replace(REMOTE_APP_URL + "?reconnect=" + Date.now());
+      return;
+    } catch (err) {}
+  }
+  if (currentQuery) startApp(currentQuery, true);
+}
+
+async function probeReconnect(force) {
+  if (reconnectProbeBusy) return;
+  if (!force && reconnectTimer === null) return;
+  if (document.visibilityState === "hidden") return;
+  reconnectProbeBusy = true;
+  try {
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timeout = setTimeout(function () {
+      if (controller) controller.abort();
+    }, 4500);
+    const response = await fetch(RECONNECT_PROBE_URL + "&probe=" + Date.now(), {
+      cache: "no-store",
+      signal: controller ? controller.signal : undefined,
+    });
+    clearTimeout(timeout);
+    if (response && response.ok) {
+      refreshAfterReconnect();
+      return;
+    }
+  } catch (err) {
+    // Still offline — the interval or the next visibility event tries again.
+  } finally {
+    reconnectProbeBusy = false;
+    if (reconnectTimer !== null) {
+      reconnectProbes += 1;
+      if (reconnectProbes >= RECONNECT_MAX_PROBES) stopReconnectWatch();
+    }
+  }
+}
+
+function startReconnectWatch() {
+  if (reconnectTimer !== null) return;
+  reconnectProbes = 0;
+  reconnectTimer = setInterval(function () {
+    probeReconnect(false);
+  }, RECONNECT_PROBE_INTERVAL);
+  setTimeout(function () {
+    probeReconnect(true);
+  }, 1500);
+}
+
+// Called by the Android shell when it detects a working network again.
+window.__weatherReconnect = function () {
+  if (isBundledOfflinePage()) {
+    refreshAfterReconnect();
+    return;
+  }
+  // Refresh only when the app was actually offline / showing stale state.
+  const offlineVisible = !!(offlineBanner && !offlineBanner.hidden);
+  if (offlineVisible || !weatherData || weatherData.error) {
+    refreshAfterReconnect();
+  }
+};
 
 // ================ Custom notification times (app only) ================
 const DEFAULT_NOTIFY_TIMES = ["07:00", "12:00", "18:00", "22:00"];
@@ -2148,6 +2245,9 @@ async function startApp(city, force = false) {
       hideLoading();
       return;
     }
+    // No cached weather yet: keep listening so we recover the moment the
+    // connection comes back (important for the bundled offline fallback page).
+    startReconnectWatch();
   }
   try {
     weatherData = await getData(query, FORECAST_DAYS, currentLang);
@@ -2747,17 +2847,33 @@ if (daySheetBackdrop) daySheetBackdrop.addEventListener("click", closeDaySheet);
 
 if (offlineBanner) {
   window.addEventListener("online", function () {
-    if (weatherData && !weatherData.error) hideOfflineBanner();
-    // Refresh automatically once the connection comes back.
-    if (currentQuery) startApp(currentQuery, true);
+    refreshAfterReconnect();
   });
 }
 window.addEventListener("offline", function () {
   if (weatherData && !weatherData.error) {
     const cached = loadWeatherCache(null, true);
     showOfflineBanner(cached ? cached.at : Date.now());
+  } else {
+    startReconnectWatch();
   }
 });
+
+// Coming back to the app after enabling data: retry immediately instead of
+// waiting for the next probe tick.
+function retryWhenVisible() {
+  if (document.visibilityState === "hidden") return;
+  if (offlineBanner && !offlineBanner.hidden) {
+    if (navigator.onLine === false) startReconnectWatch();
+    probeReconnect(true);
+  } else if (isBundledOfflinePage()) {
+    startReconnectWatch();
+    probeReconnect(true);
+  }
+}
+document.addEventListener("visibilitychange", retryWhenVisible);
+window.addEventListener("pageshow", retryWhenVisible);
+window.addEventListener("focus", retryWhenVisible);
 
 applyRuntimeTweaks();
 initNotificationTimes();

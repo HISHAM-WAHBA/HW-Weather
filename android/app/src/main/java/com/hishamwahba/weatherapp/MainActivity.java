@@ -13,7 +13,9 @@ import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.net.ConnectivityManager;
+import android.net.Network;
 import android.net.NetworkCapabilities;
+import android.net.NetworkRequest;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -62,6 +64,9 @@ public class MainActivity extends Activity {
     private GeolocationPermissions.Callback pendingGeoCallback;
     private String pendingGeoOrigin;
     private boolean usedOfflineFallback = false;
+    // Tells the shell when a working network appears, so a page that opened
+    // from the bundled offline copy can switch to the live site by itself.
+    private ConnectivityManager.NetworkCallback networkCallback;
 
     // App-only launch screen and visual skin (never sent to the website).
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -184,6 +189,7 @@ public class MainActivity extends Activity {
             });
 
             loadStartUrl();
+            registerNetworkMonitor();
             // Play builds must not prompt users to install an APK from outside the store.
             if (BuildConfig.ENABLE_SELF_UPDATE) checkForUpdate();
             // Re-arm the four daily jobs if they were enabled on a previous session.
@@ -596,6 +602,66 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Watches connectivity so the app can leave the bundled page when online. */
+    private void registerNetworkMonitor() {
+        if (networkCallback != null) return;
+        try {
+            ConnectivityManager manager = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (manager == null) return;
+            networkCallback = new ConnectivityManager.NetworkCallback() {
+                @Override
+                public void onAvailable(Network network) {
+                    mainHandler.post(MainActivity.this::onNetworkAvailable);
+                }
+            };
+            NetworkRequest request = new NetworkRequest.Builder()
+                    .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                    .build();
+            manager.registerNetworkCallback(request, networkCallback);
+        } catch (Throwable t) {
+            Log.w(TAG, "Network monitor unavailable", t);
+            networkCallback = null;
+        }
+    }
+
+    private void unregisterNetworkMonitor() {
+        if (networkCallback == null) return;
+        try {
+            ConnectivityManager manager = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (manager != null) manager.unregisterNetworkCallback(networkCallback);
+        } catch (Throwable ignored) {
+        }
+        networkCallback = null;
+    }
+
+    /**
+     * Called when a network becomes available (and from onResume). If the page
+     * is the bundled offline copy we replace it with the live site so the UI
+     * and the data are both current; on the live page we ask the web layer to
+     * refresh the current city.
+     */
+    private void onNetworkAvailable() {
+        WebView view = webView;
+        if (view == null || isFinishing()) return;
+        if (!isOnline()) return;
+        String url = view.getUrl();
+        if (url == null) return;
+        if (url.startsWith("file:")) {
+            usedOfflineFallback = false;
+            try {
+                view.loadUrl(REMOTE_URL);
+            } catch (Throwable t) {
+                Log.e(TAG, "Could not reload live site", t);
+            }
+            return;
+        }
+        try {
+            view.evaluateJavascript(
+                    "window.__weatherReconnect && window.__weatherReconnect();", null);
+        } catch (Throwable ignored) {
+        }
+    }
+
     private boolean isOnline() {
         try {
             ConnectivityManager manager = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
@@ -650,10 +716,16 @@ public class MainActivity extends Activity {
                 && getPackageManager().canRequestPackageInstalls()) {
             installDownloadedUpdate();
         }
+        // Coming back from the system settings after enabling data: don't stay
+        // on the bundled offline page — move to the live site once reachable.
+        if (usedOfflineFallback && isOnline()) {
+            mainHandler.postDelayed(this::onNetworkAvailable, 400);
+        }
     }
 
     @Override
     protected void onDestroy() {
+        unregisterNetworkMonitor();
         if (updateDownloadReceiver != null) {
             try { unregisterReceiver(updateDownloadReceiver); } catch (Throwable ignored) {}
             updateDownloadReceiver = null;
