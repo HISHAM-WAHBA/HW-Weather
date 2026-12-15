@@ -4,12 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b1020" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Weather" />
     <meta
       name="description"
       content="Modern weather app with live, animated 7-day forecasts and bilingual interface."
     />
     <title>Weather app</title>
     <link rel="icon" href="imgs/weather-mark.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="imgs/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="imgs/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -540,6 +547,19 @@
           </button>
         </div>
 
+        <div class="settings-group" id="installAppGroup" hidden>
+          <p class="settings-group__label" data-i18n="installApp">Install the app</p>
+          <p class="settings-group__hint" data-i18n="installHint">Add Weather to your home screen for a full app experience and offline use.</p>
+          <button class="settings-row settings-row--button" type="button" id="installAppBtn">
+            <span class="settings-row__icon"><i class="fa-solid fa-download" aria-hidden="true"></i></span>
+            <span class="settings-row__body">
+              <span class="settings-row__title" id="installAppLabel" data-i18n="installBtn">Add to Home Screen</span>
+              <span class="settings-row__sub" id="installAppSub" data-i18n="installBtnHint">Install for quick access and offline support.</span>
+            </span>
+            <i class="fa-solid fa-chevron-right settings-row__chevron" aria-hidden="true"></i>
+          </button>
+        </div>
+
         <div class="settings-group">
           <p class="settings-group__label" data-i18n="contactDev">Contact the developer</p>
           <a class="settings-row" href="mailto:hishamwahba7@gmail.com">
@@ -601,5 +621,13 @@
     <script src="js/bootstrap.bundle.min.js"></script>
     <!-- ?========|> Main Js File -->
     <script src="js/index.js"></script>
+    <script>
+      (function () {
+        if (!("serviceWorker" in navigator)) return;
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+        });
+      })();
+    </script>
   </body>
 </html>

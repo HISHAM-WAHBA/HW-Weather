@@ -98,6 +98,10 @@ const checkUpdatesSub = document.querySelector("#checkUpdatesSub");
 const appVersionValue = document.querySelector("#appVersionValue");
 const updateNowBtn = document.querySelector("#updateNowBtn");
 const updateNowSub = document.querySelector("#updateNowSub");
+const installAppGroup = document.querySelector("#installAppGroup");
+const installAppBtn = document.querySelector("#installAppBtn");
+const installAppLabel = document.querySelector("#installAppLabel");
+const installAppSub = document.querySelector("#installAppSub");
 
 const I18N = {
   en: {
@@ -116,6 +120,17 @@ const I18N = {
     updateAvailable: "New version available:",
     updateNow: "Update now",
     updateCheckFailed: "Could not check for updates. Try again.",
+    installApp: "Install the app",
+    installHint: "Add Weather to your home screen for a full app experience and offline use.",
+    installBtn: "Add to Home Screen",
+    installBtnHint: "Install for quick access and offline support.",
+    installReady: "Install the app on your device",
+    installReadyHint: "Tap to add Weather to your home screen.",
+    installIOSHint: "On iPhone/iPad: tap Share, then \"Add to Home Screen\".",
+    installDone: "App installed",
+    installDoneHint: "Weather is already on your home screen.",
+    installUnavailable: "Install not available here",
+    installUnavailableHint: "Open this site in your browser to add it to the home screen.",
     language: "Language",
     privacyPolicy: "Privacy Policy",
     privacyPolicySub: "Free app. No ads. Your city stays on your device.",
@@ -286,6 +301,17 @@ const I18N = {
     updateAvailable: "يوجد إصدار جديد:",
     updateNow: "تحديث الآن",
     updateCheckFailed: "تعذّر التحقق من التحديثات. حاول تاني.",
+    installApp: "ثبّت التطبيق",
+    installHint: "أضف Weather لشاشة الهاتف لتجربة تطبيق كاملة وشغل أوفلاين.",
+    installBtn: "أضف إلى الشاشة الرئيسية",
+    installBtnHint: "ثبّت للوصول السريع والشغل بدون نت.",
+    installReady: "ثبّت التطبيق على جهازك",
+    installReadyHint: "اضغط لإضافة Weather للشاشة الرئيسية.",
+    installIOSHint: "على iPhone/iPad: اضغط مشاركة ثم \"Add to Home Screen\".",
+    installDone: "التطبيق متثبت",
+    installDoneHint: "Weather موجود على الشاشة الرئيسية بالفعل.",
+    installUnavailable: "التثبيت مش متاح هنا",
+    installUnavailableHint: "افتح الموقع من المتصفح علشان تضيفه للشاشة الرئيسية.",
     language: "اللغة",
     privacyPolicy: "سياسة الخصوصية",
     privacyPolicySub: "تطبيق مجاني. بدون إعلانات. مدينتك تبقى على جهازك فقط.",
@@ -2875,12 +2901,70 @@ document.addEventListener("visibilitychange", retryWhenVisible);
 window.addEventListener("pageshow", retryWhenVisible);
 window.addEventListener("focus", retryWhenVisible);
 
+
+// ================ PWA install (Add to Home Screen) ================
+let deferredInstallPrompt = null;
+function isStandaloneMode() {
+  return !!((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true);
+}
+function isIosDevice() { return /iphone|ipad|ipod/i.test(window.navigator.userAgent || ""); }
+function updateInstallUi() {
+  if (!installAppGroup) return;
+  if (window.WeatherBridge) { installAppGroup.hidden = true; return; }
+  const standalone = isStandaloneMode();
+  const ios = isIosDevice();
+  const canPrompt = !!deferredInstallPrompt;
+  if (standalone) {
+    installAppGroup.hidden = false;
+    if (installAppBtn) installAppBtn.hidden = true;
+    if (installAppLabel) installAppLabel.textContent = t("installDone");
+    if (installAppSub) installAppSub.textContent = t("installDoneHint");
+    return;
+  }
+  if (!canPrompt && !ios) { installAppGroup.hidden = true; return; }
+  installAppGroup.hidden = false;
+  if (installAppBtn) installAppBtn.hidden = false;
+  if (installAppLabel) installAppLabel.textContent = canPrompt ? t("installBtn") : t("installApp");
+  if (installAppSub) installAppSub.textContent = canPrompt ? t("installReadyHint") : t("installIOSHint");
+}
+async function handleInstallClick() {
+  if (deferredInstallPrompt) {
+    const promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try { promptEvent.prompt(); await promptEvent.userChoice; } catch (err) {}
+    updateInstallUi();
+    return;
+  }
+  showToast(t("installIOSHint"));
+}
+function initPwaInstall() {
+  if (installAppBtn) installAppBtn.addEventListener("click", handleInstallClick);
+  window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    updateInstallUi();
+  });
+  window.addEventListener("appinstalled", function () {
+    deferredInstallPrompt = null;
+    updateInstallUi();
+    showToast(t("installDone"));
+  });
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(display-mode: standalone)");
+    const onChange = function () { updateInstallUi(); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+  updateInstallUi();
+}
+
 applyRuntimeTweaks();
 initNotificationTimes();
 bindAlertSettings();
 renderSavedCities();
 updateSaveCityButton();
 sendAlertRulesToApp();
+initPwaInstall();
 
 // In the app, resume the last city so startup needs only one forecast request.
 // The website has no bridge and keeps the original Cairo-first behaviour.
