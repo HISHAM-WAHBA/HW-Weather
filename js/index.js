@@ -36,6 +36,10 @@ const savedCitiesSection = document.querySelector("#savedCitiesSection");
 const savedCitiesList = document.querySelector("#savedCitiesList");
 const savedCitiesCount = document.querySelector("#savedCitiesCount");
 const offlineBanner = document.querySelector("#offlineBanner");
+const apkBanner = document.querySelector("#apkBanner");
+const apkBannerText = document.querySelector("#apkBannerText");
+const apkBannerDownload = document.querySelector("#apkBannerDownload");
+const apkBannerDismiss = document.querySelector("#apkBannerDismiss");
 const lastUpdatedText = document.querySelector("#lastUpdatedText");
 const weatherAlertBanner = document.querySelector("#weatherAlertBanner");
 const weatherAlertMessages = document.querySelector("#weatherAlertMessages");
@@ -268,6 +272,10 @@ const I18N = {
     offlineMode: "Offline — showing the last saved weather.",
     lastUpdated: "Last updated {time}",
     offlineNoCache: "No internet connection. Connect once to save the weather for offline use.",
+    apkBannerTitle: "Get the Android app",
+    apkBannerText: "Download the latest Weather APK (v{version}) for the full app experience.",
+    apkBannerBtn: "Download",
+    apkBannerDismiss: "Dismiss download message",
     expectedSummary: "{cond}. {low}° to {high}° — warmest {warm}.",
     expectedRain: " Rain possible {when}.",
     copyright:
@@ -2902,6 +2910,100 @@ window.addEventListener("pageshow", retryWhenVisible);
 window.addEventListener("focus", retryWhenVisible);
 
 
+
+// ================ APK download prompt (mobile web visitors) ================
+const APK_RELEASE_BASE = "https://github.com/HISHAM-WAHBA/Weather-app/releases/download/v";
+const APK_DISMISS_KEY = "weather-apk-banner-dismissed-v";
+const APK_BANNER_VERSION = "2.2";
+
+function isMobileVisitor() {
+  const ua = (navigator.userAgent || "").toLowerCase();
+  return /android|iphone|ipad|ipod|mobile/.test(ua) || (navigator.maxTouchPoints > 1 && /macintosh/.test(ua));
+}
+
+function isAndroidVisitor() {
+  return /android/i.test(navigator.userAgent || "");
+}
+
+function apkDownloadUrl(version) {
+  const v = String(version || APK_BANNER_VERSION);
+  return APK_RELEASE_BASE + v + "/weather-app-v" + v + ".apk";
+}
+
+function currentApkBannerVersion() {
+  const href = (apkBannerDownload && apkBannerDownload.href) || "";
+  const m = href.match(/weather-app-v(\d+(?:\.\d+)+)\.apk/i);
+  return m ? m[1] : APK_BANNER_VERSION;
+}
+
+function dismissApkBanner() {
+  if (!apkBanner) return;
+  apkBanner.hidden = true;
+  try { localStorage.setItem(APK_DISMISS_KEY + currentApkBannerVersion(), "1"); } catch (err) {}
+}
+
+function showApkBanner(version) {
+  if (!apkBanner) return;
+  const v = String(version || APK_BANNER_VERSION);
+  // Don't nag again for this same version after dismissal.
+  try {
+    if (localStorage.getItem(APK_DISMISS_KEY + v) === "1") {
+      apkBanner.hidden = true;
+      return;
+    }
+  } catch (err) {}
+  if (apkBannerText) apkBannerText.textContent = t("apkBannerText", { version: v });
+  if (apkBannerDownload) {
+    apkBannerDownload.href = apkDownloadUrl(v);
+    apkBannerDownload.setAttribute("download", "weather-app-v" + v + ".apk");
+  }
+  if (apkBannerDismiss) apkBannerDismiss.setAttribute("aria-label", t("apkBannerDismiss"));
+  apkBanner.hidden = false;
+}
+
+function refreshApkBannerLanguage() {
+  if (!apkBanner || apkBanner.hidden) return;
+  if (apkBannerDismiss) apkBannerDismiss.setAttribute("aria-label", t("apkBannerDismiss"));
+  const version = currentApkBannerVersion();
+  if (apkBannerText) apkBannerText.textContent = t("apkBannerText", { version: version });
+}
+
+function initApkDownloadBanner() {
+  if (!apkBanner) return;
+  // Never show inside the installed Android app or in standalone PWA mode.
+  if (window.WeatherBridge || isStandaloneMode()) return;
+  // Only nudge Android mobile visitors (the download is an APK).
+  if (!isAndroidVisitor()) return;
+
+  if (apkBannerDismiss) apkBannerDismiss.addEventListener("click", dismissApkBanner);
+
+  // Show immediately with the bundled latest version, then refresh from GitHub.
+  showApkBanner(APK_BANNER_VERSION);
+
+  // Best-effort: pick up the newest release version/name when online.
+  fetch("https://api.github.com/repos/HISHAM-WAHBA/Weather-app/releases/latest", {
+    headers: { "Accept": "application/vnd.github+json" }
+  })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (release) {
+      if (!release) return;
+      const tag = String(release.tag_name || "");
+      const m = tag.match(/v?(\d+(?:\.\d+)+)/i);
+      const version = m ? m[1] : APK_BANNER_VERSION;
+      const apkAsset = Array.isArray(release.assets)
+        ? release.assets.find(function (a) { return /\.apk$/i.test(String(a && a.name || "")); })
+        : null;
+      if (apkBannerDownload && apkAsset && apkAsset.browser_download_url) {
+        apkBannerDownload.href = apkAsset.browser_download_url;
+      } else if (apkBannerDownload) {
+        apkBannerDownload.href = apkDownloadUrl(version);
+      }
+      // Show (or re-show) if this is a newer version the user hasn't dismissed.
+      showApkBanner(version);
+    })
+    .catch(function () {});
+}
+
 // ================ PWA install (Add to Home Screen) ================
 let deferredInstallPrompt = null;
 function isStandaloneMode() {
@@ -2965,6 +3067,7 @@ renderSavedCities();
 updateSaveCityButton();
 sendAlertRulesToApp();
 initPwaInstall();
+initApkDownloadBanner();
 
 // In the app, resume the last city so startup needs only one forecast request.
 // The website has no bridge and keeps the original Cairo-first behaviour.

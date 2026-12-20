@@ -125,6 +125,20 @@
           <span data-i18n="offlineMode">Offline mode — showing the last saved weather.</span>
           <span id="lastUpdatedText" class="offline-banner__time"></span>
         </div>
+        <div id="apkBanner" class="apk-banner" hidden>
+          <span class="apk-banner__icon"><i class="fa-brands fa-android" aria-hidden="true"></i></span>
+          <div class="apk-banner__body">
+            <p class="apk-banner__title" data-i18n="apkBannerTitle">Get the Android app</p>
+            <p class="apk-banner__text" id="apkBannerText" data-i18n="apkBannerText">Download the latest Weather APK (v2.2) for the full app experience.</p>
+          </div>
+          <a id="apkBannerDownload" class="apk-banner__btn" href="https://github.com/HISHAM-WAHBA/Weather-app/releases/download/v2.2/weather-app-v2.2.apk" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            <span data-i18n="apkBannerBtn">Download</span>
+          </a>
+          <button type="button" id="apkBannerDismiss" class="apk-banner__close" aria-label="Dismiss">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
         <div id="weatherAlertBanner" class="weather-alert-banner" hidden>
           <span class="weather-alert-banner__icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
           <div id="weatherAlertMessages" class="weather-alert-banner__body"></div>
