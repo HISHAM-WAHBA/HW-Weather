@@ -3064,6 +3064,17 @@ function initPwaInstall() {
   updateInstallUi();
 }
 
+// ================ Simple in-app splash ================
+(function finishWebSplash() {
+  const splash = document.querySelector("#webSplash");
+  if (!splash || !window.WeatherBridge || splash.hidden) return;
+  setTimeout(function () {
+    splash.classList.add("is-leaving");
+    document.documentElement.classList.remove("is-splashing");
+    setTimeout(function () { splash.hidden = true; }, 380);
+  }, 1350);
+})();
+
 applyRuntimeTweaks();
 initNotificationTimes();
 bindAlertSettings();
