@@ -3072,8 +3072,8 @@ function initPwaInstall() {
   setTimeout(function () {
     splash.classList.add("is-leaving");
     document.documentElement.classList.remove("is-splashing");
-    setTimeout(function () { splash.hidden = true; }, 600);
-  }, 2600);
+    setTimeout(function () { splash.hidden = true; }, 380);
+  }, 1350);
 })();
 
 applyRuntimeTweaks();
