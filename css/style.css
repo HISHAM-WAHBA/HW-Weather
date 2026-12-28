@@ -174,10 +174,8 @@ nav.bg-dark {
 
 .brand-header{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}
 .brand-header__logo{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 8px 22px rgba(2,6,23,.55))}
-.brand-header__name{font-size:22px;font-weight:800;letter-spacing:.02em;color:#f4f8ff;text-shadow:0 4px 18px rgba(2,6,23,.6)}
 @media (max-width:575.98px){
   .brand-header__logo{width:58px;height:58px}
-  .brand-header__name{font-size:18px}
 }
 .search-eyebrow,
 .card-eyebrow {
