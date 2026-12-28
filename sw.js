@@ -2,7 +2,7 @@
  * navigation and weather APIs so data stays fresh when online. */
 "use strict";
 
-const VERSION = "hw-weather-v2.2-4";
+const VERSION = "hw-weather-v2.2-5";
 const SHELL_CACHE = "weather-shell-" + VERSION;
 const DATA_CACHE = "weather-data-" + VERSION;
 
