@@ -7,13 +7,13 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Weather" />
+    <meta name="apple-mobile-web-app-title" content="HW Weather" />
     <meta
       name="description"
-      content="Modern weather app with live, animated 7-day forecasts and bilingual interface."
+      content="HW Weather — live, animated 7-day forecasts, air quality and bilingual interface."
     />
-    <title>Weather app</title>
-    <link rel="icon" href="imgs/weather-mark.svg" type="image/svg+xml" />
+    <title>HW Weather</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="imgs/icons/favicon-64.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="imgs/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="imgs/icons/apple-touch-icon.png" />
     <link rel="manifest" href="manifest.json" />
@@ -48,6 +48,10 @@
       </div>
 
       <div class="search-area container mx-auto fade-in" style="--fade-delay: 0.05s">
+        <div class="brand-header">
+          <img class="brand-header__logo" src="imgs/hw-weather-logo.png" alt="HW Weather logo" />
+          <span class="brand-header__name">HW Weather</span>
+        </div>
         <p class="search-eyebrow mb-2">
           <span class="live-dot"></span>
           <span data-i18n="liveAnywhere">Live weather, anywhere</span>
@@ -129,9 +133,9 @@
           <span class="apk-banner__icon"><i class="fa-brands fa-android" aria-hidden="true"></i></span>
           <div class="apk-banner__body">
             <p class="apk-banner__title" data-i18n="apkBannerTitle">Get the Android app</p>
-            <p class="apk-banner__text" id="apkBannerText" data-i18n="apkBannerText">Download the latest Weather APK (v2.2) for the full app experience.</p>
+            <p class="apk-banner__text" id="apkBannerText" data-i18n="apkBannerText">Download the latest HW Weather APK (v2.2) for the full app experience.</p>
           </div>
-          <a id="apkBannerDownload" class="apk-banner__btn" href="https://github.com/HISHAM-WAHBA/Weather-app/releases/download/v2.2/weather-app-v2.2.apk" target="_blank" rel="noopener noreferrer">
+          <a id="apkBannerDownload" class="apk-banner__btn" href="https://github.com/HISHAM-WAHBA/HW-Weather/releases/download/v2.2/hw-weather-v2.2.apk" target="_blank" rel="noopener noreferrer">
             <i class="fa-solid fa-download" aria-hidden="true"></i>
             <span data-i18n="apkBannerBtn">Download</span>
           </a>
@@ -623,7 +627,7 @@
           </div>
         </div>
 
-        <p class="settings-footnote" data-i18n="freeNote">Weather App is free and will stay free.</p>
+        <p class="settings-footnote" data-i18n="freeNote">HW Weather is free and will stay free.</p>
       </div>
     </div>
 

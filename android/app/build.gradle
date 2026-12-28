@@ -46,10 +46,10 @@ android {
         }
     }
 
-    // Output file name includes the version, e.g. "weather-app-v2.0.apk".
+    // Output file name includes the version, e.g. "hw-weather-v2.2.apk".
     applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "weather-app-v${variant.versionName}.apk"
+            outputFileName = "hw-weather-v${variant.versionName}.apk"
         }
     }
 

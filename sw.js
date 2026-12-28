@@ -1,8 +1,8 @@
-/* Weather app service worker: offline-first for the app shell, network-first for
+/* HW Weather service worker: offline-first for the app shell, network-first for
  * navigation and weather APIs so data stays fresh when online. */
 "use strict";
 
-const VERSION = "weather-pwa-v2.2-1";
+const VERSION = "hw-weather-v2.2-2";
 const SHELL_CACHE = "weather-shell-" + VERSION;
 const DATA_CACHE = "weather-data-" + VERSION;
 
@@ -17,7 +17,9 @@ const SHELL_ASSETS = [
   "./js/index.js",
   "./js/bootstrap.bundle.min.js",
   "./imgs/logo.png",
+  "./imgs/hw-weather-logo.png",
   "./imgs/weather-mark.svg",
+  "./imgs/icons/favicon-64.png",
   "./imgs/weather-news-fav.png",
   "./imgs/113.png",
   "./imgs/116.png",

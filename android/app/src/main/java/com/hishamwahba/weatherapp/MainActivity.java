@@ -116,7 +116,7 @@ public class MainActivity extends Activity {
             appSkinJs = readAssetFile("app-skin.js");
 
             WebSettings settings = webView.getSettings();
-            settings.setJavaScriptEnabled(true);       // the weather app is JS-driven
+            settings.setJavaScriptEnabled(true);       // the HW Weather UI is JS-driven
             settings.setDomStorageEnabled(true);       // localStorage remembers the chosen language
             settings.setGeolocationEnabled(true);      // browser geolocation -> Android location
             settings.setUseWideViewPort(true);
@@ -207,7 +207,7 @@ public class MainActivity extends Activity {
             TextView view = new TextView(this);
             String report = Log.getStackTraceString(t);
             if (report == null || report.isEmpty()) report = String.valueOf(t);
-            view.setText("Weather App error\n\n" + report
+            view.setText("HW Weather error\n\n" + report
                     + "\n\nPlease send this message to the developer.");
             view.setTextColor(Color.rgb(226, 232, 240));
             view.setTextSize(11f);

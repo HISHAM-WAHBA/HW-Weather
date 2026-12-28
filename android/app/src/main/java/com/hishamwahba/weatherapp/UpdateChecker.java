@@ -23,7 +23,7 @@ import java.util.concurrent.Executors;
 public final class UpdateChecker {
     private static final String TAG = "WeatherApp";
     private static final String RELEASES_URL =
-            "https://api.github.com/repos/HISHAM-WAHBA/Weather-app/releases/latest";
+            "https://api.github.com/repos/HISHAM-WAHBA/HW-Weather/releases/latest";
     static final String APK_NAME = "weather app.apk";
 
     public interface Callback {
@@ -122,7 +122,8 @@ public final class UpdateChecker {
         String name = value.trim().toLowerCase();
         return name.equals(APK_NAME.toLowerCase())
                 || name.equals("weather.app.apk")
-                || (name.startsWith("weather-app-v") && name.endsWith(".apk"));
+                || (name.startsWith("weather-app-v") && name.endsWith(".apk"))
+                || (name.startsWith("hw-weather-v") && name.endsWith(".apk"));
     }
 
     private static boolean isNewer(String candidate, String current) {

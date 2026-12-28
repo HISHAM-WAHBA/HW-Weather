@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- App-only launch screen: logo + "weather app", fades away when ready. -->
+    <!-- App-only launch screen: logo + "HW Weather", fades away when ready. -->
     <LinearLayout
         android:id="@+id/splashOverlay"
         android:layout_width="match_parent"

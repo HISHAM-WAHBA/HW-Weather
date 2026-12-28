@@ -1,5 +1,5 @@
 {
-  "name": "weather-app-apk-sync",
+  "name": "hw-weather-apk-sync",
   "private": true,
   "version": "1.0.0",
   "description": "Sync the web sources into the Android WebView assets",

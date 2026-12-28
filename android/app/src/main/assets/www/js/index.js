@@ -125,14 +125,14 @@ const I18N = {
     updateNow: "Update now",
     updateCheckFailed: "Could not check for updates. Try again.",
     installApp: "Install the app",
-    installHint: "Add Weather to your home screen for a full app experience and offline use.",
+    installHint: "Add HW Weather to your home screen for a full app experience and offline use.",
     installBtn: "Add to Home Screen",
     installBtnHint: "Install for quick access and offline support.",
     installReady: "Install the app on your device",
-    installReadyHint: "Tap to add Weather to your home screen.",
+    installReadyHint: "Tap to add HW Weather to your home screen.",
     installIOSHint: "On iPhone/iPad: tap Share, then \"Add to Home Screen\".",
     installDone: "App installed",
-    installDoneHint: "Weather is already on your home screen.",
+    installDoneHint: "HW Weather is already on your home screen.",
     installUnavailable: "Install not available here",
     installUnavailableHint: "Open this site in your browser to add it to the home screen.",
     language: "Language",
@@ -145,7 +145,7 @@ const I18N = {
     instapaySub: "Send support on InstaPay to this number.",
     copy: "Copy",
     copied: "Copied",
-    freeNote: "Weather App is free and will stay free.",
+    freeNote: "HW Weather is free and will stay free.",
     email: "Email",
     whatsapp: "WhatsApp",
     facebook: "Facebook",
@@ -272,8 +272,8 @@ const I18N = {
     offlineMode: "Offline — showing the last saved weather.",
     lastUpdated: "Last updated {time}",
     offlineNoCache: "No internet connection. Connect once to save the weather for offline use.",
-    apkBannerTitle: "Get the Android app",
-    apkBannerText: "Download the latest Weather APK (v{version}) for the full app experience.",
+    apkBannerTitle: "Get the HW Weather app",
+    apkBannerText: "Download the latest HW Weather APK (v{version}) for the full app experience.",
     apkBannerBtn: "Download",
     apkBannerDismiss: "Dismiss download message",
     expectedSummary: "{cond}. {low}° to {high}° — warmest {warm}.",
@@ -291,7 +291,7 @@ const I18N = {
     windUnit: "km/h",
     yourLocation: "Your location",
     switchLanguage: "English",
-    pageTitle: "Weather app",
+    pageTitle: "HW Weather",
   },
   ar: {
     liveAnywhere: "طقس مباشر، في أي مكان",
@@ -314,10 +314,10 @@ const I18N = {
     installBtn: "أضف إلى الشاشة الرئيسية",
     installBtnHint: "ثبّت للوصول السريع والشغل بدون نت.",
     installReady: "ثبّت التطبيق على جهازك",
-    installReadyHint: "اضغط لإضافة Weather للشاشة الرئيسية.",
+    installReadyHint: "اضغط لإضافة HW Weather للشاشة الرئيسية.",
     installIOSHint: "على iPhone/iPad: اضغط مشاركة ثم \"Add to Home Screen\".",
     installDone: "التطبيق متثبت",
-    installDoneHint: "Weather موجود على الشاشة الرئيسية بالفعل.",
+    installDoneHint: "HW Weather موجود على الشاشة الرئيسية بالفعل.",
     installUnavailable: "التثبيت مش متاح هنا",
     installUnavailableHint: "افتح الموقع من المتصفح علشان تضيفه للشاشة الرئيسية.",
     language: "اللغة",
@@ -330,7 +330,7 @@ const I18N = {
     instapaySub: "ابعت دعم على إنستاباي على نفس الرقم.",
     copy: "نسخ",
     copied: "تم النسخ",
-    freeNote: "تطبيق الطقس مجاني وسيظل مجاني.",
+    freeNote: "HW Weather مجاني وسيظل مجاني.",
     email: "البريد الإلكتروني",
     whatsapp: "واتساب",
     facebook: "فيسبوك",
@@ -457,6 +457,10 @@ const I18N = {
     offlineMode: "بدون اتصال — بنعرض آخر بيانات محفوظة.",
     lastUpdated: "آخر تحديث {time}",
     offlineNoCache: "مفيش اتصال بالنت. اتصل مرة واحدة عشان نحفظ الطقس لاستخدامه بدون نت.",
+    apkBannerTitle: "حمّل تطبيق HW Weather",
+    apkBannerText: "حمّل أحدث إصدار من HW Weather (v{version}) علشان تجربة كاملة على الموبايل.",
+    apkBannerBtn: "تحميل",
+    apkBannerDismiss: "إغلاق رسالة التحميل",
     expectedSummary: "{cond}. من {low}° إلى {high}° — الأكثر حرارة {warm}.",
     expectedRain: " احتمال مطر {when}.",
     copyright: '© 2025 جميع الحقوق محفوظة. تصميم <a href="https://hishamwahba.zya.me" target="_blank" rel="noopener noreferrer">هشام وهبة.</a>',
@@ -471,7 +475,7 @@ const I18N = {
     windUnit: "كم/س",
     yourLocation: "موقعك الحالي",
     switchLanguage: "العربية",
-    pageTitle: "تطبيق الطقس",
+    pageTitle: "HW Weather",
   },
 };
 
@@ -1913,7 +1917,7 @@ if (checkUpdatesBtn) {
 
     // Website fallback: compare against the latest GitHub Release tag.
     const current = currentAppVersion();
-    fetch("https://api.github.com/repos/HISHAM-WAHBA/Weather-app/releases/latest", {
+    fetch("https://api.github.com/repos/HISHAM-WAHBA/HW-Weather/releases/latest", {
       headers: { Accept: "application/vnd.github+json" },
     })
       .then(function (response) {
@@ -1960,7 +1964,7 @@ if (updateNowBtn) {
 
     // Website fallback: open the release download page.
     window.open(
-      "https://github.com/HISHAM-WAHBA/Weather-app/releases/latest",
+      "https://github.com/HISHAM-WAHBA/HW-Weather/releases/latest",
       "_blank",
       "noopener"
     );
@@ -2912,7 +2916,7 @@ window.addEventListener("focus", retryWhenVisible);
 
 
 // ================ APK download prompt (mobile web visitors) ================
-const APK_RELEASE_BASE = "https://github.com/HISHAM-WAHBA/Weather-app/releases/download/v";
+const APK_RELEASE_BASE = "https://github.com/HISHAM-WAHBA/HW-Weather/releases/download/v";
 const APK_DISMISS_KEY = "weather-apk-banner-dismissed-v";
 const APK_BANNER_VERSION = "2.2";
 
@@ -2927,12 +2931,12 @@ function isAndroidVisitor() {
 
 function apkDownloadUrl(version) {
   const v = String(version || APK_BANNER_VERSION);
-  return APK_RELEASE_BASE + v + "/weather-app-v" + v + ".apk";
+  return APK_RELEASE_BASE + v + "/hw-weather-v" + v + ".apk";
 }
 
 function currentApkBannerVersion() {
   const href = (apkBannerDownload && apkBannerDownload.href) || "";
-  const m = href.match(/weather-app-v(\d+(?:\.\d+)+)\.apk/i);
+  const m = href.match(/hw-weather-v(\d+(?:\.\d+)+)\.apk/i) || href.match(/weather-app-v(\d+(?:\.\d+)+)\.apk/i);
   return m ? m[1] : APK_BANNER_VERSION;
 }
 
@@ -2955,7 +2959,7 @@ function showApkBanner(version) {
   if (apkBannerText) apkBannerText.textContent = t("apkBannerText", { version: v });
   if (apkBannerDownload) {
     apkBannerDownload.href = apkDownloadUrl(v);
-    apkBannerDownload.setAttribute("download", "weather-app-v" + v + ".apk");
+    apkBannerDownload.setAttribute("download", "hw-weather-v" + v + ".apk");
   }
   if (apkBannerDismiss) apkBannerDismiss.setAttribute("aria-label", t("apkBannerDismiss"));
   apkBanner.hidden = false;
@@ -2981,7 +2985,7 @@ function initApkDownloadBanner() {
   showApkBanner(APK_BANNER_VERSION);
 
   // Best-effort: pick up the newest release version/name when online.
-  fetch("https://api.github.com/repos/HISHAM-WAHBA/Weather-app/releases/latest", {
+  fetch("https://api.github.com/repos/HISHAM-WAHBA/HW-Weather/releases/latest", {
     headers: { "Accept": "application/vnd.github+json" }
   })
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -2991,7 +2995,7 @@ function initApkDownloadBanner() {
       const m = tag.match(/v?(\d+(?:\.\d+)+)/i);
       const version = m ? m[1] : APK_BANNER_VERSION;
       const apkAsset = Array.isArray(release.assets)
-        ? release.assets.find(function (a) { return /\.apk$/i.test(String(a && a.name || "")); })
+        ? release.assets.find(function (a) { return /hw-weather-v\d+(?:\.\d+)*\.apk$/i.test(String(a && a.name || "")); })
         : null;
       if (apkBannerDownload && apkAsset && apkAsset.browser_download_url) {
         apkBannerDownload.href = apkAsset.browser_download_url;
