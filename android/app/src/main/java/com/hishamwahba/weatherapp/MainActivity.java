@@ -22,7 +22,6 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.SystemClock;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.Gravity;
@@ -68,13 +67,8 @@ public class MainActivity extends Activity {
     // from the bundled offline copy can switch to the live site by itself.
     private ConnectivityManager.NetworkCallback networkCallback;
 
-    // App-only launch screen and visual skin (never sent to the website).
+    // App-only visual skin (never sent to the website).
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private View splashOverlay;
-    private View splashLogo;
-    private View splashTitle;
-    private long splashStartedAt;
-    private boolean splashDismissScheduled;
     private String appSkinJs;
 
     // In-app update download (sideload flavor only).
@@ -112,7 +106,6 @@ public class MainActivity extends Activity {
             }
             // Framework WebView state restoration crashes on some devices — start fresh.
             webView.setSaveEnabled(false);
-            initSplash();
             appSkinJs = readAssetFile("app-skin.js");
 
             WebSettings settings = webView.getSettings();
@@ -142,7 +135,6 @@ public class MainActivity extends Activity {
                 @Override
                 public void onPageFinished(WebView view, String url) {
                     injectAppSkin(view);
-                    dismissSplash();
                 }
 
                 @Override
@@ -203,7 +195,6 @@ public class MainActivity extends Activity {
     /** Displays the reason for a crash so it can be reported without logcat. */
     private void showFatalError(Throwable t) {
         try {
-            splashOverlay = null;
             TextView view = new TextView(this);
             String report = Log.getStackTraceString(t);
             if (report == null || report.isEmpty()) report = String.valueOf(t);
@@ -217,22 +208,6 @@ public class MainActivity extends Activity {
             setContentView(view);
         } catch (Throwable ignored) {
         }
-    }
-
-    /** Legacy native splash removed; the web splash handles the intro. */
-    private void initSplash() {
-        splashStartedAt = SystemClock.uptimeMillis();
-        splashOverlay = findViewById(R.id.splashOverlay);
-        if (splashOverlay != null) {
-            splashOverlay.setVisibility(View.GONE);
-            splashOverlay = null;
-        }
-        splashLogo = null;
-        splashTitle = null;
-    }
-
-    /** Kept for the page-finished callback; no native splash to dismiss. */
-    private void dismissSplash() {
     }
 
     /** Reads a small JS file bundled with the app. */
