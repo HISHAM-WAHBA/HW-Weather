@@ -3064,17 +3064,16 @@ function initPwaInstall() {
   updateInstallUi();
 }
 
-// ================ In-app intro splash (no APK update needed) ================
-// Activated inline at the top of <body>; here we simply fade it away gently
-// after the native splash and the slow logo/wordmark reveal have finished.
+// ================ Simple in-app splash ================
+// Activated inline right after the splash markup; fades out quickly and smoothly.
 (function finishWebSplash() {
   const splash = document.querySelector("#webSplash");
   if (!splash || !window.WeatherBridge || splash.hidden) return;
   setTimeout(function () {
     splash.classList.add("is-leaving");
     document.documentElement.classList.remove("is-splashing");
-    setTimeout(function () { splash.hidden = true; }, 850);
-  }, 3600);
+    setTimeout(function () { splash.hidden = true; }, 600);
+  }, 2600);
 })();
 
 applyRuntimeTweaks();

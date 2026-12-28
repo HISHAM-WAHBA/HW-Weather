@@ -219,43 +219,20 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Shows the logo briefly while the weather page is loading. */
+    /** Legacy native splash removed; the web splash handles the intro. */
     private void initSplash() {
         splashStartedAt = SystemClock.uptimeMillis();
         splashOverlay = findViewById(R.id.splashOverlay);
-        splashLogo = findViewById(R.id.splashLogo);
-        splashTitle = findViewById(R.id.splashTitle);
-        if (splashLogo != null) {
-            splashLogo.setAlpha(0f);
-            splashLogo.setScaleX(0.86f);
-            splashLogo.setScaleY(0.86f);
-            splashLogo.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                    .setStartDelay(180).setDuration(1250).start();
+        if (splashOverlay != null) {
+            splashOverlay.setVisibility(View.GONE);
+            splashOverlay = null;
         }
-        if (splashTitle != null) {
-            splashTitle.setAlpha(0f);
-            splashTitle.setTranslationY(16f);
-            splashTitle.animate().alpha(1f).translationY(0f)
-                    .setStartDelay(550).setDuration(1200).start();
-        }
-        // A blocked/slow page must never leave the splash on screen forever.
-        mainHandler.postDelayed(this::dismissSplash, 5500);
+        splashLogo = null;
+        splashTitle = null;
     }
 
-    /** Fades the splash out, respecting a short minimum display time. */
+    /** Kept for the page-finished callback; no native splash to dismiss. */
     private void dismissSplash() {
-        if (splashOverlay == null || splashDismissScheduled) return;
-        splashDismissScheduled = true;
-        long remaining = Math.max(0, 2300 - (SystemClock.uptimeMillis() - splashStartedAt));
-        mainHandler.postDelayed(() -> {
-            if (splashOverlay == null) return;
-            splashOverlay.animate().alpha(0f).setDuration(420).withEndAction(() -> {
-                if (splashOverlay != null) {
-                    splashOverlay.setVisibility(View.GONE);
-                    splashOverlay = null;
-                }
-            }).start();
-        }, remaining);
     }
 
     /** Reads a small JS file bundled with the app. */

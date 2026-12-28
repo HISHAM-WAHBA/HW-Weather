@@ -34,25 +34,24 @@
     <style id="splashCritical">
       html.is-splashing,html.is-splashing body{overflow:hidden!important;scrollbar-width:none!important}
       html.is-splashing::-webkit-scrollbar{display:none!important}
-      .brand-header{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;margin-bottom:10px}
-      .brand-header__logo{display:block;margin-inline:auto;object-fit:contain}
-      .web-splash{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#080D1C;opacity:1;pointer-events:auto;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+      .web-splash{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;background:#080D1C;opacity:1;pointer-events:auto;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
       .web-splash[hidden]{display:none!important}
-      .web-splash__logo{width:178px;height:178px;max-width:46vw;max-height:46vw;object-fit:contain;opacity:0;transform:translate3d(0,6px,0) scale(.72);transform-origin:center;will-change:opacity,transform;filter:drop-shadow(0 12px 32px rgba(2,6,23,.6))}
-      .web-splash__title{margin:0;font-family:"Poppins","Tajawal",system-ui,sans-serif;font-size:28px;font-weight:700;letter-spacing:.06em;color:#E2E8F0;opacity:0;transform:translate3d(0,6px,0);will-change:opacity,transform;text-shadow:0 4px 18px rgba(2,6,23,.6)}
-      .web-splash.is-on .web-splash__logo{animation:splashLogoIn 1.55s cubic-bezier(.22,.61,.36,1) .05s both}
-      .web-splash.is-on .web-splash__title{animation:splashTitleIn 1.2s ease .7s both}
-      .web-splash.is-leaving{opacity:0;pointer-events:none;transition:opacity .8s cubic-bezier(.25,.8,.25,1)}
-      @keyframes splashLogoIn{0%{opacity:0;transform:translate3d(0,6px,0) scale(.72)}35%{opacity:1}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-      @keyframes splashTitleIn{0%{opacity:0;transform:translate3d(0,8px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
-      @media (prefers-reduced-motion:reduce){.web-splash.is-on .web-splash__logo,.web-splash.is-on .web-splash__title{animation-duration:.01ms!important;animation-delay:0s!important}}
+      .web-splash__inner{display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;will-change:opacity}
+      .web-splash.is-on .web-splash__inner{animation:splashFadeIn .75s ease .7s both}
+      .web-splash__logo{width:168px;height:168px;max-width:44vw;max-height:44vw;object-fit:contain;filter:drop-shadow(0 10px 26px rgba(2,6,23,.6))}
+      .web-splash__title{margin:0;font-family:"Poppins","Tajawal",system-ui,sans-serif;font-size:26px;font-weight:700;letter-spacing:.06em;color:#E2E8F0;text-shadow:0 4px 18px rgba(2,6,23,.6)}
+      .web-splash.is-leaving{opacity:0;pointer-events:none;transition:opacity .55s ease}
+      @keyframes splashFadeIn{from{opacity:0}to{opacity:1}}
+      @media (prefers-reduced-motion:reduce){.web-splash.is-on .web-splash__inner{animation-duration:.01ms!important;animation-delay:0s!important}}
     </style>
   </head>
 
   <body>
     <div id="webSplash" class="web-splash" aria-hidden="true" hidden>
-      <img class="web-splash__logo" src="imgs/icons/splash-logo.png" alt="" width="178" height="178" />
-      <p class="web-splash__title" dir="ltr">HW Weather</p>
+      <div class="web-splash__inner">
+        <img class="web-splash__logo" src="imgs/icons/splash-logo.png" alt="" width="168" height="168" />
+        <p class="web-splash__title" dir="ltr">HW Weather</p>
+      </div>
     </div>
     <script>
       (function () {
