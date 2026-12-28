@@ -3079,7 +3079,7 @@ function initPwaInstall() {
   };
   // Native splash fades at ~1.5s; keep this visible just long enough to
   // replace it seamlessly, then reveal the small fixed top logo.
-  setTimeout(finish, 2300);
+  setTimeout(finish, 3200);
 })();
 
 applyRuntimeTweaks();

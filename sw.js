@@ -2,7 +2,7 @@
  * navigation and weather APIs so data stays fresh when online. */
 "use strict";
 
-const VERSION = "hw-weather-v2.2-3";
+const VERSION = "hw-weather-v2.2-4";
 const SHELL_CACHE = "weather-shell-" + VERSION;
 const DATA_CACHE = "weather-data-" + VERSION;
 
@@ -21,6 +21,7 @@ const SHELL_ASSETS = [
   "./imgs/weather-mark.svg",
   "./imgs/icons/favicon-64.png",
   "./imgs/icons/icon-128.png",
+  "./imgs/icons/icon-160.png",
   "./imgs/icons/splash-logo.png",
   "./imgs/weather-news-fav.png",
   "./imgs/113.png",

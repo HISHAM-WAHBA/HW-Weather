@@ -230,23 +230,23 @@ public class MainActivity extends Activity {
             splashLogo.setScaleX(0.86f);
             splashLogo.setScaleY(0.86f);
             splashLogo.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                    .setStartDelay(100).setDuration(650).start();
+                    .setStartDelay(180).setDuration(1250).start();
         }
         if (splashTitle != null) {
             splashTitle.setAlpha(0f);
             splashTitle.setTranslationY(16f);
             splashTitle.animate().alpha(1f).translationY(0f)
-                    .setStartDelay(280).setDuration(600).start();
+                    .setStartDelay(550).setDuration(1200).start();
         }
         // A blocked/slow page must never leave the splash on screen forever.
-        mainHandler.postDelayed(this::dismissSplash, 4500);
+        mainHandler.postDelayed(this::dismissSplash, 5500);
     }
 
     /** Fades the splash out, respecting a short minimum display time. */
     private void dismissSplash() {
         if (splashOverlay == null || splashDismissScheduled) return;
         splashDismissScheduled = true;
-        long remaining = Math.max(0, 1500 - (SystemClock.uptimeMillis() - splashStartedAt));
+        long remaining = Math.max(0, 2300 - (SystemClock.uptimeMillis() - splashStartedAt));
         mainHandler.postDelayed(() -> {
             if (splashOverlay == null) return;
             splashOverlay.animate().alpha(0f).setDuration(420).withEndAction(() -> {
