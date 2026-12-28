@@ -173,9 +173,9 @@ nav.bg-dark {
 }
 
 .brand-header{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}
-.brand-header__logo{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 8px 22px rgba(2,6,23,.55))}
+.brand-header__logo{width:56px!important;height:56px!important;max-width:56px;max-height:56px;object-fit:contain;filter:drop-shadow(0 8px 22px rgba(2,6,23,.55))}
 @media (max-width:575.98px){
-  .brand-header__logo{width:58px;height:58px}
+  .brand-header__logo{width:50px!important;height:50px!important;max-width:50px;max-height:50px}
 }
 .search-eyebrow,
 .card-eyebrow {
@@ -2316,3 +2316,10 @@ html[dir="rtl"] .switch input:checked + .switch__track::after{transform:translat
 }
 
 body.day-sheet-open{overflow:hidden}
+
+/* In-app intro splash (web-driven so it applies without reinstalling the APK). */
+.web-splash{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#080D1C;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.web-splash.is-on{opacity:1;pointer-events:auto}
+.web-splash[hidden]{display:none!important}
+.web-splash__logo{width:178px;height:178px;max-width:46vw;max-height:46vw;object-fit:contain;filter:drop-shadow(0 12px 32px rgba(2,6,23,.65))}
+.web-splash__title{margin:0;font-family:"Poppins","Tajawal",system-ui,sans-serif;font-size:28px;font-weight:700;letter-spacing:.06em;color:#E2E8F0;text-shadow:0 4px 18px rgba(2,6,23,.6)}

@@ -3064,6 +3064,24 @@ function initPwaInstall() {
   updateInstallUi();
 }
 
+// ================ In-app intro splash (no APK update needed) ================
+// The native splash is baked into the installed APK. Show this matching
+// web-driven splash above the page so a bigger logo and the Poppins wordmark
+// appear immediately in the installed app as well.
+(function startWebSplash() {
+  const splash = document.querySelector("#webSplash");
+  if (!splash || !window.WeatherBridge) return;
+  splash.hidden = false;
+  splash.classList.add("is-on");
+  const finish = function () {
+    splash.classList.remove("is-on");
+    setTimeout(function () { splash.hidden = true; }, 480);
+  };
+  // Native splash fades at ~1.5s; keep this visible just long enough to
+  // replace it seamlessly, then reveal the small fixed top logo.
+  setTimeout(finish, 2300);
+})();
+
 applyRuntimeTweaks();
 initNotificationTimes();
 bindAlertSettings();
