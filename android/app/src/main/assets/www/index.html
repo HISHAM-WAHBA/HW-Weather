@@ -34,6 +34,8 @@
     <style id="splashCritical">
       html.is-splashing,html.is-splashing body{overflow:hidden!important;scrollbar-width:none!important}
       html.is-splashing::-webkit-scrollbar{display:none!important}
+      .brand-header{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;margin-bottom:10px}
+      .brand-header__logo{display:block;margin-inline:auto;object-fit:contain}
       .web-splash{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#080D1C;opacity:1;pointer-events:auto;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
       .web-splash[hidden]{display:none!important}
       .web-splash__logo{width:178px;height:178px;max-width:46vw;max-height:46vw;object-fit:contain;opacity:0;transform:translate3d(0,6px,0) scale(.72);transform-origin:center;will-change:opacity,transform;filter:drop-shadow(0 12px 32px rgba(2,6,23,.6))}
@@ -80,8 +82,8 @@
       </div>
 
       <div class="search-area container mx-auto fade-in" style="--fade-delay: 0.05s">
-        <div class="brand-header">
-          <img class="brand-header__logo" src="imgs/icons/icon-160.png" alt="HW Weather logo" width="68" height="68" style="width:68px;height:68px" />
+        <div class="brand-header" style="display:flex;align-items:center;justify-content:center;text-align:center">
+          <img class="brand-header__logo" src="imgs/icons/icon-160.png" alt="HW Weather logo" width="68" height="68" style="display:block;width:68px;height:68px;margin:0 auto" />
         </div>
         <p class="search-eyebrow mb-2">
           <span class="live-dot"></span>
